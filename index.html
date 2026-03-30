@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChronicleSync — Ney's World</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0f;
+      color: #c4b99a;
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #app {
+      text-align: center;
+      padding: 2rem;
+    }
+    #game {
+      width: 100vw;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+    #app {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      font-size: 0.85rem;
+      opacity: 0.5;
+    }
+  </style>
+  <script>
+    // Google Maps JS SDK loader — key injected by main.js before PlaceClassifier runs
+    window.__loadGoogleMaps = function(apiKey) {
+      return new Promise((resolve, reject) => {
+        if (typeof google !== 'undefined' && google.maps?.places) {
+          resolve();
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places`;
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Google Maps JS SDK failed to load'));
+        document.head.appendChild(script);
+      });
+    };
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="app">
+    <h1>ChronicleSync</h1>
+    <p>The connection is opening.</p>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
